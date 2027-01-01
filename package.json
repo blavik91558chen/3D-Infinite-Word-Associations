@@ -1,0 +1,21 @@
+{
+  "name": "3d-infinite-word-associations",
+  "version": "0.1.0",
+  "private": true,
+  "description": "3D Infinite Word Associations — an embeddable 3D association sphere and word-table component.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "build:lib": "vite build --config vite.lib.config.ts",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "typescript": "~6.0.3",
+    "vite": "^8.0.16"
+  },
+  "dependencies": {
+    "fflate": "^0.8.4"
+  }
+}
