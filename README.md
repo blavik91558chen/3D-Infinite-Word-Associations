@@ -112,7 +112,9 @@ const explorer = new AssociationExplorer({
 .
 ├── index.html                     # 演示入口
 ├── public/demo-data.json          # 演示用英文联想样本（420 个词）
-├── docs/showcase.jpeg             # 产品展示图
+├── docs/
+│   ├── showcase.jpeg              # 产品展示图
+│   └── social-preview.png         # GitHub 社交分享卡片图
 ├── src/
 │   ├── associationSphere.ts       # Canvas 3D 联想球视图
 │   ├── payload.ts                 # 联想 JSON 规范化
