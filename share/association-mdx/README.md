@@ -1,6 +1,8 @@
 # 联想 MDX 词表格式规范
 
-本目录附带英语联想词表 `en_assoc.mdx`。该格式与语言无关，可用于制作其他语种的联想 MDX。
+简体中文 | [English](README.en.md)
+
+本目录附带英语联想词表 `en_assoc.mdx`。该格式与语言无关，可用于制作其他语种的联想 MDX；**欢迎按本规范制作各语种联想词表并贡献到本仓库**（流程与检查清单见第 8 节）。
 
 | 文件 | 语言 | 标题（MDX Title） | 词条数 | 大小（约） |
 | --- | --- | --- | ---: | ---: |
@@ -176,9 +178,9 @@ book
 - 不要在同一文件中重复同一词头；若同形异义，请合并到同一词条（或在 `s/a/...` 中体现多义关系）。
 - 生成前对词头做与查询一致的规范化：去首尾空白、转小写、合并连续空格、弯曲引号转直引号；俄语 `ё→е`。
 
-### 6.2 查询候选规则（与 WorkCal 兼容）
+### 6.2 查询候选规则
 
-宿主查到 MDX 时，建议按以下顺序生成候选词头并逐个查询，命中第一条即返回：
+组件或宿主查询 MDX 时，建议按以下顺序生成候选词头并逐个查询，命中第一条即返回：
 
 1. 原始输入、转小写、俄语 `ё→е`、规范化标点空白、拉丁重音折叠（`áéíóúüà → aeiouua`）；
 2. 若含西里尔字母：去掉常见俄语变格词尾，并处理 `-ся/-сь`、`-ь/-й/-с`；
@@ -186,8 +188,8 @@ book
 
 对新增语种的启示：
 
-- 如果该语言有变格/变位，而宿主现有候选规则不覆盖它，**最稳妥的做法是在 MDX 中同时收录常见变格形式作为词头**，或者后续为宿主增加该语言的候选规则。
-- 新词表被导入并选中后，若宿主只查该 MDX，则未命中时不再访问在线服务；选择“自动”时未命中可回退在线服务。
+- 如果该语言有变格/变位，而现有候选规则不覆盖它，**最稳妥的做法是在 MDX 中同时收录常见变格形式作为词头**，或者在 `src/mdx.ts` 的 `candidatesForWord` 中增加该语言的候选规则并贡献回本仓库。
+- 在组件中选中某一部词表后只查询该 MDX，未命中时直接返回空结果、不再回退基础数据源；选择“自动”时未命中会继续尝试其他已导入词表和基础数据源。
 
 ---
 
@@ -252,6 +254,6 @@ with source.open("w", encoding="utf-8", newline="\n") as out:
 
 ### 8.3 与 3D 联想组件的集成
 
-- 本仓库的 `3D Infinite Word Associations` 组件本身不解析 MDX；它通过 `AssociationSource` 接收某一中心词的联想 JSON。
-- 宿主可使用任意 MDict 库读取 `en_assoc.mdx`（或自制的 `xx_assoc.mdx`），取出对应词条正文 JSON，再交由 `normalizeAssociationPayload` 转换并渲染 3D 球。
-- 例如 Tauri/Electron/Node 宿主可在后端用 MDict 库查询 MDX，再通过 IPC 把 JSON 传给前端；纯前端宿主可先导出 JSON 词表，再使用 `JsonAssociationSource` 或 `UrlJsonSource`。
+- 本仓库的 `3D Infinite Word Associations` 组件内置浏览器端 MDX 2.0 读取器（`src/mdx.ts`），可以直接导入并查询按本规范制作的联想 MDX：在组件中点击“＋ 导入联想MDX”选择 `.mdx` 文件，校验通过后保存到 IndexedDB，并立即作为当前来源参与查询。
+- 在自己的代码中读取时，可用 `openAssociationMdx(data, fileName)` 校验并打开词表，再用 `new MdxAssociationSource(table)` 按候选词头规则查询；也可以先把 MDX 转成 JSON 后交给 `JsonAssociationSource`，或通过 `FunctionAssociationSource` 桥接原生层的 MDict 库（如 Tauri/Rust 的 `mdictlib`）。
+- 组件默认支持 MDX 2.0、UTF-8 / UTF-16LE / UTF-16BE、未压缩或 zlib 压缩的文本词表，不支持加密词典与 LZO 压缩；打包新词表时请保持这些参数。

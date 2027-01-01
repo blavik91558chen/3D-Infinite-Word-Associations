@@ -1,5 +1,7 @@
 # 3D Infinite Word Associations
 
+[English](README.en.md) | 简体中文
+
 **3D 无限联想学单词** —— 可嵌入的 3D 联想球与联想词表组件。
 
 输入一个单词，组件以中心词为球心，把近义词、反义词、同根词、形近词、近音词、同类词、搭配与词组短语铺在 3D 球面上；点击任意节点或左侧词表中的单词会以该词为新中心继续无限联想，并可通过回调同步查询宿主自己的词典。
@@ -106,11 +108,22 @@ const explorer = new AssociationExplorer({
 
 浏览器端 MDX 读取器支持 MDX 2.0、UTF-8 / UTF-16LE / UTF-16BE 文本编码，以及未压缩或 zlib 压缩的数据块；不支持加密词典和 LZO 压缩。若宿主已在原生层管理 MDX（如 Tauri 的 `mdictlib`），也可以继续通过 `FunctionAssociationSource` 或 `MdxFile` 直接交给组件。
 
+## 欢迎制作各语种的联想 MDX 词表
+
+本仓库目前只附带完整的英语联想词表 [`share/association-mdx/en_assoc.mdx`](share/association-mdx/en_assoc.mdx)。联想 MDX 格式与语言无关，**欢迎大家为任意语种制作并贡献联想 MDX 词表**，让使用该组件的人都能离线查询自己语言的联想词：
+
+- **命名与位置**：建议按 `<语言代码>_assoc.mdx` 命名（如 `ru_assoc.mdx` 俄语、`es_assoc.mdx` 西班牙语、`fr_assoc.mdx` 法语、`de_assoc.mdx` 德语、`ja_assoc.mdx` 日语、`ko_assoc.mdx` 韩语等），放在 `share/association-mdx/` 目录；MDX 头 `Title` 写清晰的语种名称（如“俄语联想词表”）。
+- **格式规范**：见 [`share/association-mdx/README.md`](share/association-mdx/README.md)（[English](share/association-mdx/README.en.md)），其中说明了三行源文本格式、联想 JSON 字段（`s/a/c/k/p/r/h/similar_spelling`）、打包方法、词头候选规则、校验要求和生成脚本骨架。
+- **词形变化**：组件内置了俄语变格词尾以及西班牙语、英语变位和复数还原等候选规则（`src/mdx.ts` 的 `candidatesForWord`）。如果新语种的变格/变位规则尚未覆盖，可在 MDX 中同时收录常见变形词头，或改进 `candidatesForWord` 并提交 PR。
+- **贡献方式**：通过 GitHub Issue 或 Pull Request 提交词表，请说明语种、词条数、文件大小、数据来源与许可，并确认你有权再分发这些数据。联想数据文件不在 MIT 许可范围内，请遵守上游数据各自的许可与署名要求；也欢迎提交查询规则改进、生成脚本和多语言文档翻译。
+
 ## 目录结构
 
 ```text
 .
 ├── index.html                     # 演示入口
+├── README.md                      # 中文说明
+├── README.en.md                   # English README
 ├── public/demo-data.json          # 演示用英文联想样本（420 个词）
 ├── docs/
 │   ├── showcase.jpeg              # 产品展示图
@@ -127,6 +140,7 @@ const explorer = new AssociationExplorer({
 │   └── index.ts                   # 库导出入口
 ├── share/association-mdx/
 │   ├── README.md                  # 联想 MDX 格式规范
+│   ├── README.en.md               # 联想 MDX 格式规范（English）
 │   └── en_assoc.mdx               # 英语联想 MDX 词表
 ├── vite.config.ts                 # 演示站点构建
 ├── vite.lib.config.ts             # ES 模块库构建
@@ -136,7 +150,7 @@ const explorer = new AssociationExplorer({
 ## 开源协议与数据说明
 
 - 本仓库**源代码**以 [MIT License](LICENSE) 开源。
-- `share/association-mdx/en_assoc.mdx` 与 `public/demo-data.json` 是联想数据文件，**不在 MIT 许可范围内**。`en_assoc.mdx` 的联想数据来源于 WordNet 3.1、CMUdict、ECDICT、词以类记 SAT、Tatoeba、thesaurus.com 等上游数据（与 efollow.cn 在线联想服务同源），使用或再分发时请遵守各自的许可与署名要求。
+- `share/association-mdx/en_assoc.mdx` 与 `public/demo-data.json` 是联想数据文件，**不在 MIT 许可范围内**。`en_assoc.mdx` 的联想数据来源于 WordNet 3.1、CMUdict、ECDICT、词以类记 SAT、Tatoeba、thesaurus.com 等上游数据（与 efollow.cn 在线联想服务同源），使用或再分发时请遵守各自的许可与署名要求。其他贡献者提交的联想 MDX 词表同样属于数据文件，不在 MIT 许可范围内，请以其声明的来源与许可为准。
 
 ---
 
